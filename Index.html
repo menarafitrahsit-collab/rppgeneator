@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Perangkat Ajar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#2563c9;--pri2:#1d4fa8;--acc:#9db8e8;--soft:#eef1f8;--ink:#1c2540;--mut:#5b6478;--line:#dfe4ee;--bg:#2b6bd0;--warn:#FFF6DC;--warnb:#C9A227}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;color:var(--ink);padding:22px}
+.app{max-width:1200px;margin:0 auto;background:#fff;border-radius:34px;overflow:clip;box-shadow:0 20px 50px rgba(10,30,80,.35)}
+:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{display:flex;align-items:center;gap:18px;padding:14px 30px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--pri);font-weight:700;font-size:20px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ibtn{background:none;border:0;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:50%}
+.ibtn:hover{background:var(--soft)}
+.user{display:flex;align-items:center;gap:10px;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+
+/* layout */
+.shell{display:grid;grid-template-columns:230px 1fr}
+.side{background:var(--pri);color:#fff;border-top-right-radius:60px;padding:30px 20px 22px;min-height:640px}
+.side-in{position:sticky;top:22px}
+.newbtn{background:#fff;color:var(--pri);border:0;border-radius:24px;min-height:48px;padding:0 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;width:100%}
+.newbtn:hover{background:#f3f6fd}
+.nav{margin:24px 0 0;display:flex;flex-direction:column;gap:4px}
+.nav button,.nav a{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;opacity:.9;font:inherit;font-size:13px;min-height:44px;padding:0 12px;border-radius:12px;cursor:pointer;text-align:left;text-decoration:none}
+.nav button:hover,.nav a:hover{background:rgba(255,255,255,.12);opacity:1}
+.nav button.on{background:rgba(255,255,255,.2);opacity:1;font-weight:600}
+.store{margin-top:28px;font-size:12px;padding:0 12px;opacity:.95}
+.store b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.4px}
+main{padding:26px 34px 34px;min-width:0}
+h1{margin:0;font-size:24px;color:var(--pri)}
+h2.sec{font-size:13px;font-weight:700;letter-spacing:.4px;margin:26px 0 12px;text-transform:uppercase;color:var(--ink)}
+
+/* kartu jenis dokumen */
+.qa{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 14px}
+.card{position:relative;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:104px;display:flex;flex-direction:column;gap:8px;margin-top:10px;grid-column:span 2;transition:transform .15s,box-shadow .15s}
+.card.w3{grid-column:span 3}
+.card:before{content:"";position:absolute;left:0;top:-12px;width:46%;height:14px;background:inherit;border-radius:10px 10px 0 0}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(10,30,80,.14)}
+.card .t{font-size:14px;font-weight:700;margin-top:auto}
+.card .d{font-size:12px;color:var(--mut);line-height:1.4}
+.card.on{background:var(--pri);color:#fff;border-color:var(--acc)}
+.card.on .d{color:#fff;opacity:.92}
+
+/* formulir */
+.panel{background:var(--soft);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.panel h3{margin:0 0 6px;font-size:14px;color:var(--pri)}
+details.panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary h3{margin:0}
+details.panel>summary .rk{font-size:13px;color:var(--mut);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.panel>summary .ed{font-size:12px;font-weight:600;color:var(--pri)}
+details.panel[open]>summary .ed:before{content:"Tutup"}
+details.panel:not([open])>summary .ed:before{content:"Ubah ✎"}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+label small{font-weight:400;color:var(--mut);font-size:12px}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink);min-height:44px}
+input::placeholder,textarea::placeholder{color:#6b7488}
+textarea{min-height:76px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--pri);flex:none;margin:2px 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+.qamsg{grid-column:1/-1;margin:10px 0;padding:14px;background:var(--soft);border-radius:14px;font-size:14px;color:var(--ink)}
+.qamsg.err{background:#fdecea;border:1px solid #f0a8a0;color:#8a1c13}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.note{font-size:12.5px;color:var(--mut);line-height:1.55;margin:8px 0 0}
+
+/* pilihan media */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:6px 0 4px}
+.chk{display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;min-height:44px}
+.chk small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.chk.dis{opacity:.5;cursor:not-allowed}
+.cnt{font-weight:700;color:var(--pri)}
+
+/* unggah file */
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:84px;border:2px dashed #9fb2d6;border-radius:14px;background:#fff;cursor:pointer;padding:14px;font-size:14px;color:var(--ink);margin:0;font-weight:500}
+.drop:hover,.drop.over,.dropwrap:focus-within .drop{border-color:var(--pri);background:#f3f6fd}
+.finfo{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:13px}
+.finfo .fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.finfo .fs{color:var(--mut);flex:none}
+.finfo .fx{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:#8a1c13;font:inherit;font-weight:600;cursor:pointer;border-radius:10px}
+.finfo .fx:hover{background:#fdecea}
+
+/* peringatan + tombol */
+.warn{background:var(--warn);border:1px solid var(--warnb);border-radius:14px;padding:11px 14px;font-size:13px;line-height:1.55;margin:4px 0 12px}
+.go{width:100%;min-height:50px;padding:14px;background:var(--pri);color:#fff;border:0;border-radius:16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.go:hover:not(:disabled){background:var(--pri2)}
+.go:disabled{background:#8fb0e6;cursor:wait}
+#status{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:14px;line-height:1.6}
+#status.proses{background:#e3ecfb}#status.ok{background:#e4f5ea;border:1px solid #a5d6b3}#status.err{background:#fdecea;border:1px solid #f0a8a0;color:#8a1c13}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts a.btn,.acts button.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--pri);color:#fff;border-radius:12px;text-decoration:none;font:inherit;font-size:14px;font-weight:600;border:0;cursor:pointer}
+.acts button.btn.sec2{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+
+/* riwayat */
+.rtool{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.search{flex:1;max-width:420px;background:var(--soft);border:0;border-radius:22px;padding:0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding:8px 6px;letter-spacing:.4px}
+.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.r:hover{background:#eaf1fd}
+.nm{display:flex;align-items:center;gap:10px;font-weight:500;min-width:0}
+.nm span:last-child{overflow-wrap:anywhere}
+.fi{width:22px;height:22px;border-radius:6px;background:#dbe6fb;color:var(--pri);display:flex;align-items:center;justify-content:center;flex:none}
+.tbl a.open{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;background:var(--soft);color:var(--pri);text-decoration:none;font-weight:600}
+.tbl a.open:hover{background:#dbe6fb}
+.empty{color:var(--mut);font-size:13px;padding:14px 6px}
+
+/* penyimpanan & hapus */
+.radio{display:flex;align-items:flex-start;gap:10px;margin:8px 0 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;min-height:44px}
+.radio small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border:1px solid var(--pri);background:#fff;color:var(--pri)}
+.btn2:hover{background:#eaf1fd}
+.btn2.p{background:var(--pri);color:#fff}
+.btn2.p:hover:not(:disabled){background:var(--pri2)}
+.btn2:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55}
+.msg.ok{background:#e4f5ea;border:1px solid #a5d6b3}
+.msg.err{background:#fdecea;border:1px solid #f0a8a0;color:#8a1c13}
+.acell{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.acell .ask{font-size:13px;font-weight:600;color:#8a1c13}
+.tbl button.del,.tbl button.no{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.tbl button.del{background:#fdecea;color:#8a1c13}
+.tbl button.del:hover{background:#f9d3cf}
+.tbl button.del.sure{background:#8a1c13;color:#fff}
+.tbl button.no{background:var(--soft);color:var(--pri)}
+.tbl button:disabled{opacity:.6;cursor:wait}
+
+@media(max-width:900px){
+ body{padding:8px}.app{border-radius:22px}
+ .top{padding:10px 16px}
+ .shell{grid-template-columns:1fr}
+ .side{border-radius:0;min-height:0;padding:8px 12px}
+ .side-in{position:static}
+ .nav{flex-direction:row;overflow-x:auto;margin-top:0}
+ .nav button,.nav a{white-space:nowrap}
+ .newbtn,.store{display:none}
+ main{padding:18px 16px 26px}
+ .row,.row3{grid-template-columns:1fr}
+ .qa{grid-template-columns:repeat(2,1fr);gap:18px 10px}
+ .card,.card.w3{grid-column:span 1;min-height:84px;padding:12px}
+ .card.hero{grid-column:1/-1}
+ .card .d{display:none}
+ .card.hero .d{display:block}
+ .tbl .hm{display:none}
+ .tbl a.open,.tbl button.del,.tbl button.no{min-height:44px}
+ .go{position:sticky;bottom:8px;box-shadow:0 6px 18px rgba(10,30,80,.35);z-index:5}
+ .user span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 3L7.5 11M12 3l4.5 8"/></svg>Generator Ajar</div>
+  <div class="tools">
+   <button class="ibtn" type="button" id="bantu" title="Cara memakai" aria-label="Cara memakai" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
+   <div class="user"><span id="unama">Guru</span><div class="av" id="uav" aria-hidden="true">G</div></div>
+  </div>
+ </header>
+ <div class="shell">
+  <aside class="side">
+   <div class="side-in">
+    <button class="newbtn" type="button" id="baru">Dokumen Baru</button>
+    <nav class="nav" id="nav" aria-label="Navigasi halaman">
+     <button type="button" id="n-buat" class="on">Buat Dokumen</button>
+     <button type="button" id="n-riwayat">Riwayat</button>
+     <button type="button" id="n-set">Pengaturan</button>
+     <a id="folder" class="hidden" href="#" target="_blank" rel="noopener">Folder Drive &rarr;</a>
+    </nav>
+    <div class="store"><b>RIWAYAT</b><span id="jml">0 dokumen dibuat</span></div>
+   </div>
+  </aside>
+  <main>
+  <div id="view-buat">
+   <h1 id="sec-buat">Buat Dokumen</h1>
+   <div class="panel hidden" id="info" style="margin-top:12px">
+    <h3>Cara memakai</h3>
+    <p class="note" style="margin-top:4px">1) Pilih jenis dokumen. 2) Lengkapi identitas dan materi. 3) Tekan <b>Buat Dokumen</b> dan tunggu 1–3 menit. Hasilnya disimpan di Google Drive Anda (folder "Perangkat Ajar - Generator") sebagai file Google yang bisa diedit.</p>
+   </div>
+   <h2 class="sec">Pilih jenis dokumen</h2>
+   <div class="qa" id="qa" role="group" aria-label="Jenis dokumen"><p class="note qamsg" id="qaLoad">Memuat pilihan jenis dokumen...</p></div>
+   <form id="form" autocomplete="off">
+    <select id="jenis" name="jenis" class="hidden" aria-hidden="true" tabindex="-1"></select>
+    <h2 class="sec" id="detail">Detail dokumen</h2>
+
+    <details class="panel" id="ident">
+     <summary><h3>Identitas</h3><span class="rk" id="identRingkas">Belum diisi</span><span class="ed"></span></summary>
+     <label for="sekolah">Satuan pendidikan</label><input id="sekolah" name="sekolah" placeholder="Contoh: SMA IT ...">
+     <div class="row"><div><label for="guru">Nama penyusun</label><input id="guru" name="guru"></div>
+      <div><label for="tahun">Tahun pelajaran</label><input id="tahun" name="tahun" placeholder="2026 / 2027"></div></div>
+     <div id="grup-ttd" class="row"><div><label for="kepala">Kepala sekolah <small>(tanda tangan)</small></label><input id="kepala" name="kepala"></div>
+      <div><label for="kota">Kota / kabupaten <small>(tanda tangan)</small></label><input id="kota" name="kota"></div></div>
+    </details>
+
+    <div class="panel hidden" id="grup-konversi"><h3>Dokumen yang akan diubah formatnya</h3>
+     <label for="berkas">Unggah file <small>(.docx, .pdf, atau .txt; maks. sekitar 9 MB)</small></label>
+     <div class="dropwrap" id="dropwrap">
+      <input id="berkas" type="file" accept=".docx,.pdf,.txt,.md" class="vh">
+      <label for="berkas" class="drop" id="drop" style="margin:0">
+       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+       <span>Pilih file atau seret ke sini</span>
+      </label>
+     </div>
+     <div class="finfo hidden" id="finfo"><span class="fn" id="fname"></span><span class="fs" id="fsize"></span><button type="button" class="fx" id="fhapus" aria-label="Hapus file">Hapus</button></div>
+     <label for="pertemuanKonv">Jumlah pertemuan <small>(opsional; kosongkan agar dibaca otomatis, 1–4)</small></label>
+     <input id="pertemuanKonv" type="number" inputmode="numeric" min="1" max="4" placeholder="Otomatis">
+     <label for="link">atau tempel tautan Google Docs</label>
+     <input id="link" name="link" placeholder="https://docs.google.com/document/d/...">
+     <p class="note">Isi, tujuan, materi, dan aktivitas Anda dipertahankan, lalu disusun ulang ke format Pembelajaran Mendalam + TERPADU JSIT + INTROFLEX. Bagian yang tidak ada di dokumen lama dilengkapi AI dan diberi tanda <b>[Saran AI]</b>. Kolom identitas yang dikosongkan juga akan dibaca dari dokumen; bagian Materi terisi otomatis.</p>
+    </div>
+
+    <div class="panel"><h3>Materi</h3>
+     <p class="note hidden" id="note-auto" style="margin:0">Mata pelajaran, kelas, topik, jumlah pertemuan, durasi, alokasi, dan konteks lokal dibaca <b>otomatis</b> dari RPP yang Anda unggah, jadi tidak perlu diisi.</p>
+     <div id="isian-materi">
+      <div class="row"><div><label for="mapel">Mata pelajaran *</label><input id="mapel" name="mapel" required></div>
+       <div><label for="kelas">Kelas / Fase / Semester *</label><input id="kelas" name="kelas" placeholder="X / Fase E / Ganjil" required></div></div>
+      <label for="topik">Topik / materi *</label><input id="topik" name="topik" required>
+      <div id="grup-rpp"><div class="row"><div><label for="pertemuan">Jumlah pertemuan <small>(1–4)</small></label><input id="pertemuan" name="pertemuan" type="number" inputmode="numeric" min="1" max="4" value="2"></div>
+        <div><label for="durasi">Durasi per pertemuan</label><input id="durasi" name="durasi" placeholder="2 x 45 Menit"></div></div>
+       <label for="alokasi">Alokasi waktu total</label><input id="alokasi" name="alokasi" placeholder="2 Pertemuan (4 x 45 Menit)"></div>
+      <div id="grup-soal" class="hidden"><div class="row3"><div><label for="jumlahPG">Pilihan ganda</label><input id="jumlahPG" name="jumlahPG" type="number" inputmode="numeric" min="0" max="40" value="20"></div>
+        <div><label for="jumlahKompleks">PG kompleks <small>(&gt;1 jawaban benar)</small></label><input id="jumlahKompleks" name="jumlahKompleks" type="number" inputmode="numeric" min="0" max="20" value="5"></div>
+        <div><label for="jumlahUraian">Uraian</label><input id="jumlahUraian" name="jumlahUraian" type="number" inputmode="numeric" min="0" max="10" value="5"></div></div>
+       <p class="note">Isi 0 pada jenis soal yang tidak diperlukan. Nomor soal berurutan: pilihan ganda, PG kompleks, lalu uraian.</p></div>
+      <div id="grup-media" class="hidden"><label id="lblMedia">Pilih hasil media <small>(boleh lebih dari satu, maksimal 6 sekali buat; tiap hasil sekitar 30–60 detik)</small> <span class="cnt" id="cMedia">0/6</span></label>
+       <div id="pilihMedia" class="mg" role="group" aria-labelledby="lblMedia"></div>
+       <div id="wrapKuis"><label for="jumlahKuis">Jumlah soal kuis <small>(3–20)</small></label><input id="jumlahKuis" name="jumlahKuis" type="number" inputmode="numeric" min="3" max="20" value="8"></div>
+       <p class="note">Video dibuat sebagai naskah dan storyboard yang siap dipakai di Google Vids, Canva, atau CapCut.</p></div>
+      <label for="lokal">Kearifan / konteks lokal <small>(opsional)</small></label>
+      <textarea id="lokal" name="lokal" placeholder="Contoh: kuliner khas, kerajinan, tempat bersejarah, atau kegiatan warga di sekitar sekolah"></textarea>
+     </div>
+     <label for="catatan">CP / TP / catatan khusus <small>(opsional)</small></label>
+     <textarea id="catatan" name="catatan" placeholder="Tempel CP atau TP dari sekolah, atau permintaan khusus"></textarea>
+    </div>
+
+    <div class="panel"><h3>Materi acuan &amp; instruksi <small style="font-weight:400;color:var(--mut)">(opsional)</small></h3>
+     <div id="grup-acuan">
+      <p class="note" style="margin:0">Unggah buku, modul, atau catatan Anda. Aplikasi mempelajarinya lebih dahulu, lalu dokumen disusun berdasarkan isinya.</p>
+      <label for="berkasMateri">Unggah materi <small>(.docx, .pdf, atau .txt; maks. sekitar 9 MB)</small></label>
+      <div class="dropwrap" id="dropwrapMateri">
+       <input id="berkasMateri" type="file" accept=".docx,.pdf,.txt,.md" class="vh">
+       <label for="berkasMateri" class="drop" id="dropMateri" style="margin:0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+        <span>Pilih file atau seret ke sini</span>
+       </label>
+      </div>
+      <div class="finfo hidden" id="finfoMateri"><span class="fn" id="fnameMateri"></span><span class="fs" id="fsizeMateri"></span><button type="button" class="fx" id="fhapusMateri" aria-label="Hapus file materi">Hapus</button></div>
+      <label for="linkMateri">atau tempel tautan Google Docs</label>
+      <input id="linkMateri" name="linkMateri" placeholder="https://docs.google.com/document/d/...">
+     </div>
+     <label for="instruksi">Instruksi untuk AI <small>(opsional)</small></label>
+     <textarea id="instruksi" name="instruksi" placeholder="Contoh: fokus pada bab 2 saja; soal tingkat sedang sampai sulit (HOTS); gunakan bahasa sederhana untuk kelas 4; aktivitas berupa proyek kelompok"></textarea>
+     <p class="note">Instruksi mengatur isi, fokus, tingkat kesulitan, dan gaya bahasa. Format dokumen tetap mengikuti standar sekolah.</p>
+    </div>
+
+    <p class="warn"><b>Hasil AI adalah draf.</b> Periksa kembali isi, perhitungan, serta dalil/ayat sebelum dipakai. Proses sekitar 1–3 menit; jika halaman tertutup di tengah jalan, cek bagian Riwayat karena dokumen mungkin tetap terbentuk.</p>
+    <p class="note" style="margin:0 0 10px">Disimpan di folder Drive: <b id="simpanNama">…</b> · <a href="#sec-set" id="ubahFolder" style="color:var(--pri);font-weight:600">Ubah</a></p>
+    <button type="submit" class="go" id="btn">Buat Dokumen</button>
+    <div id="status" class="hidden" role="status" aria-live="polite"></div>
+   </form>
+
+   <h2 class="sec" id="sec-riwayat">Riwayat dokumen</h2>
+   <div class="rtool"><input class="search" id="cari" type="search" placeholder="Cari riwayat dokumen..." aria-label="Cari riwayat dokumen"></div>
+   <p class="note" style="margin:0 0 8px">Tombol Hapus memindahkan dokumen ke Sampah Google Drive; masih bisa dipulihkan sekitar 30 hari.</p>
+   <div id="rMsg" class="msg hidden" role="status" aria-live="polite"></div>
+   <table class="tbl"><thead><tr><th>NAMA</th><th class="hm">JENIS</th><th class="hm">TERAKHIR DIUBAH</th><th><span class="vh">Aksi</span></th></tr></thead><tbody id="riwayat"></tbody></table>
+  </div>
+  <section id="view-set" class="hidden" aria-labelledby="h-set">
+   <button type="button" class="btn2" id="kembali" style="margin-bottom:14px">&larr; Kembali ke Buat Dokumen</button>
+   <h1 id="h-set">Pengaturan</h1>
+   <p class="note" style="margin-top:6px">Atur tempat penyimpanan dokumen di Google Drive Anda. <b id="stgRingkas" style="color:var(--ink)">Memuat...</b></p>
+   <div class="panel" id="stg" style="margin-top:14px"><h3>Folder Google Drive</h3>
+    <p class="note" style="margin-top:4px">Setiap pengguna punya pengaturan sendiri. Dokumen disimpan di Google Drive <b>Anda</b>, bukan di Drive pengembang atau guru lain.</p>
+    <label class="radio" for="m-nama"><input type="radio" name="mode" id="m-nama" value="nama" checked><span>Folder dengan nama tertentu<small>Dibuat otomatis di Drive Saya bila belum ada.</small></span></label>
+    <div id="wrap-nama"><label for="stgNama">Nama folder</label><input id="stgNama" placeholder="Perangkat Ajar - Generator" maxlength="80"></div>
+    <label class="radio" for="m-tautan"><input type="radio" name="mode" id="m-tautan" value="tautan"><span>Folder yang sudah ada<small>Tempel tautan folder Google Drive Anda, termasuk folder bersama milik sekolah.</small></span></label>
+    <div id="wrap-tautan" class="hidden"><label for="stgLink">Tautan atau ID folder</label><input id="stgLink" placeholder="https://drive.google.com/drive/folders/..."><p class="note">Anda harus punya akses <b>Editor</b> ke folder itu. Riwayat hanya menampilkan Google Docs, Slides, dan Form di dalamnya.</p></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="stgSub"><span>Pisahkan ke subfolder per jenis dokumen<small>Contoh: RPP, Soal, LKPD, Media</small></span></label>
+    <div class="acts">
+     <button type="button" class="btn2 p" id="stgSimpan">Simpan pengaturan</button>
+     <a class="btn2 hidden" id="stgBuka" href="#" target="_blank" rel="noopener">Buka folder</a>
+     <button type="button" class="btn2" id="stgReset">Kembalikan ke bawaan</button>
+    </div>
+    <div id="stgStatus" class="msg hidden" role="status" aria-live="polite"></div>
+   </div>
+  </section>
+  </main>
+ </div>
+</div>
+<script>
+var timer=null,RIW=[],RIWERR='',MAXM=6,BUSY=false,TIPE={
+ rpp:['RPP / Modul Ajar','Pembelajaran Mendalam, TERPADU JSIT, INTROFLEX','M6 3h9l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h6'],
+ konversi:['Konversi Format','Ubah RPP lama ke format JSIT','M4 8h13l-3-3 M20 16H7l3 3'],
+ soal:['Soal & Kisi-kisi','Kisi-kisi, PG, PG kompleks, uraian, kunci','M4 12l5 5L20 6'],
+ lkpd:['LKPD','Lembar kerja peserta didik','M4 20h4L19 9l-4-4L4 16z'],
+ bahan:['Bahan Ajar','Materi ajar siap pakai','M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z M5 18a2 2 0 012-2h12'],
+ rubrik:['Rubrik Penilaian','Kriteria dan skor','M4 6h16 M4 12h16 M4 18h10'],
+ media:['Media Pembelajaran','Slide, video, kuis','M5 5h14v14H5z M10 9l5 3-5 3z']};
+var PREFIX={'RPP Konversi':'konversi','RPP':'rpp','Soal':'soal','LKPD':'lkpd','Bahan Ajar':'bahan','Rubrik':'rubrik','Media':'media'};
+var MIME={'application/vnd.google-apps.document':'Docs','application/vnd.google-apps.presentation':'Slides','application/vnd.google-apps.form':'Form'};
+function $(id){return document.getElementById(id)}
+function ic(d,s,c){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+
+function init(data){
+ clearTimeout(slowT);
+ var sel=$('jenis'),qa=$('qa');
+ sel.textContent='';qa.textContent='';$('pilihMedia').textContent='';
+ data.types.forEach(function(t,i){
+  var m=TIPE[t.id]||[t.label,'','M6 3h9l4 4v14H6z'];
+  var o=document.createElement('option');o.value=t.id;o.textContent=t.label;sel.appendChild(o);
+  var c=document.createElement('button');c.type='button';
+  c.className='card '+(i<2||i>=5?'w3':'w2')+(i===0?' hero':'');
+  c.dataset.id=t.id;c.setAttribute('aria-pressed','false');
+  c.innerHTML=ic(m[2],22)+'<span class="t"></span><span class="d"></span>';
+  c.children[1].textContent=m[0];c.children[2].textContent=m[1];
+  c.onclick=function(){setJenis(t.id);$('detail').scrollIntoView({behavior:'smooth'})};
+  qa.appendChild(c);
+ });
+ var pm=$('pilihMedia');
+ (data.media||[]).forEach(function(m){
+  var l=document.createElement('label');l.className='chk';
+  var i=document.createElement('input');i.type='checkbox';i.value=m.id;i.checked=!!m.on;i.onchange=function(){mTog(i)};
+  var s=document.createElement('span');s.textContent=m.label;
+  var sm=document.createElement('small');sm.textContent=m.desc||'';s.appendChild(sm);
+  l.appendChild(i);l.appendChild(s);pm.appendChild(l)});
+ mTog();
+ var d=data.defaults||{};
+ ['sekolah','guru','kepala','kota','tahun','mapel','kelas','lokal'].forEach(function(k){if(d[k]&&$(k))$(k).value=d[k]});
+ if(d.guru){$('unama').textContent=d.guru.split(',')[0];$('uav').textContent=d.guru.trim().charAt(0).toUpperCase()}
+ $('ident').open=!d.sekolah;
+ ringkas();
+ setJenis(sel.value);
+ google.script.run.withSuccessHandler(riwayat).getRiwayat();
+ google.script.run.withSuccessHandler(stgRender).getPengaturan();
+}
+var slowT=null;
+function muatAwal(){
+ var qa=$('qa');qa.textContent='';
+ var m=document.createElement('p');m.className='note qamsg';m.id='qaLoad';m.textContent='Memuat pilihan jenis dokumen...';qa.appendChild(m);
+ clearTimeout(slowT);
+ slowT=setTimeout(function(){var e=$('qaLoad');if(e)e.textContent='Masih memuat... Jika lebih dari setengah menit, muat ulang halaman ini.'},8000);
+ google.script.run.withSuccessHandler(init).withFailureHandler(gagalInit).getInitData();
+}
+function gagalInit(err){
+ clearTimeout(slowT);
+ var qa=$('qa');qa.textContent='';
+ var m=document.createElement('div');m.className='qamsg err';m.setAttribute('role','alert');
+ var t=document.createElement('div');
+ t.textContent='Pilihan jenis dokumen gagal dimuat'+(err&&err.message?': '+err.message:'.');
+ var n=document.createElement('div');n.style.cssText='margin-top:6px;font-size:13px';
+ n.textContent='Penyebab umum: belum masuk ke akun Google yang benar (di HP, coba buka dalam satu akun saja), izin belum disetujui, atau koneksi terputus.';
+ var b=document.createElement('button');b.type='button';b.className='btn2 p';b.style.marginTop='10px';b.textContent='Coba lagi';
+ b.onclick=muatAwal;
+ m.appendChild(t);m.appendChild(n);m.appendChild(b);qa.appendChild(m);
+}
+function ringkas(){
+ var v=['sekolah','guru','tahun'].map(function(k){return $(k).value.trim()}).filter(Boolean).join(' • ');
+ $('identRingkas').textContent=v||'Belum diisi';
+}
+function mTog(changed){
+ var boxes=document.querySelectorAll('#pilihMedia input'),n=0;
+ Array.prototype.forEach.call(boxes,function(x){if(x.checked)n++});
+ if(n>MAXM&&changed){changed.checked=false;n--}
+ Array.prototype.forEach.call(boxes,function(x){
+  var full=n>=MAXM&&!x.checked;x.disabled=full;x.parentNode.classList.toggle('dis',full)});
+ $('cMedia').textContent=n+'/'+MAXM;
+ var k=document.querySelector('#pilihMedia input[value=kuis]');
+ $('wrapKuis').classList.toggle('hidden',!(k&&k.checked));
+}
+function setJenis(id){
+ $('jenis').value=id;toggle();
+ Array.prototype.forEach.call(document.querySelectorAll('#qa .card'),function(e){
+  var on=e.dataset.id===id;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on?'true':'false')});
+}
+function toggle(){
+ var j=$('jenis').value,konv=(j==='konversi');
+ $('grup-rpp').classList.toggle('hidden',j!=='rpp');
+ $('grup-soal').classList.toggle('hidden',j!=='soal');
+ $('grup-media').classList.toggle('hidden',j!=='media');
+ $('grup-konversi').classList.toggle('hidden',!konv);
+ $('isian-materi').classList.toggle('hidden',konv);
+ $('note-auto').classList.toggle('hidden',!konv);
+ $('grup-acuan').classList.toggle('hidden',konv);
+ $('grup-ttd').classList.toggle('hidden',!(j==='rpp'||konv));
+ ['mapel','kelas','topik'].forEach(function(k){$(k).required=!konv});
+}
+
+/* riwayat */
+function riwayat(r){
+ RIW=(r&&r.files)||[];RIWERR=(r&&r.error)||'';
+ $('jml').textContent=RIW.length+' dokumen dibuat';
+ if(r&&r.folderUrl){$('folder').href=r.folderUrl;$('folder').classList.remove('hidden')}
+ tampil();
+}
+function jenisDari(f){
+ var n=f.name,out='Dokumen';
+ for(var k in PREFIX){if(n.indexOf(k+' - ')===0){out=TIPE[PREFIX[k]]?TIPE[PREFIX[k]][0]:k;break}}
+ if(n.indexOf('Media - ')===0)out='Media Pembelajaran';
+ var mt=MIME[f.mime];
+ return mt?out+' · '+mt:out;
+}
+function tampil(){
+ var q=$('cari').value.toLowerCase(),tb=$('riwayat');tb.textContent='';
+ var list=RIW.filter(function(f){return f.name.toLowerCase().indexOf(q)>=0});
+ if(!list.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='empty';
+  td.textContent=RIWERR||(RIW.length?'Tidak ada dokumen yang cocok.':'Belum ada dokumen. Pilih jenis dokumen di atas untuk memulai.');tr.appendChild(td);tb.appendChild(tr);return}
+ list.forEach(function(f){
+  var tr=document.createElement('tr');tr.className='r';
+  var a=document.createElement('td');a.innerHTML='<div class="nm"><span class="fi">'+ic('M6 3h9l4 4v14H6z',13)+'</span><span></span></div>';a.querySelector('.nm span:last-child').textContent=f.name;
+  var b=document.createElement('td');b.className='hm';b.textContent=jenisDari(f);
+  var c=document.createElement('td');c.className='hm';c.textContent=new Date(f.updated).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  var e=document.createElement('td');var w=document.createElement('div');w.className='acell';aksiNormal(w,f);e.appendChild(w);
+  tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tr.appendChild(e);tb.appendChild(tr)});
+}
+
+/* penyimpanan */
+function stgMsg(cls,t){var e=$('stgStatus');e.className='msg '+cls;e.textContent=t}
+function rmsg(cls,t){var e=$('rMsg');e.className='msg '+cls;e.textContent=t}
+function modeToggle(){var t=$('m-tautan').checked;$('wrap-nama').classList.toggle('hidden',t);$('wrap-tautan').classList.toggle('hidden',!t)}
+function stgRender(s){
+ if(!s)return;
+ $('m-nama').checked=s.mode!=='tautan';$('m-tautan').checked=s.mode==='tautan';
+ $('stgNama').value=s.folderName||'';$('stgNama').placeholder=s.defaultName||'';
+ $('stgLink').value=s.folderLink||'';$('stgSub').checked=!!s.subfolder;
+ modeToggle();
+ var nm=s.ada?s.aktifNama:(s.mode==='tautan'?'(folder belum bisa dibuka)':(s.folderName||s.defaultName)+' (dibuat saat dokumen pertama)');
+ $('stgRingkas').textContent=s.ok===false?'Perlu diperbaiki':nm+(s.subfolder?' • per jenis':'');
+ $('simpanNama').textContent=nm;
+ var b=$('stgBuka');
+ if(s.aktifUrl){b.href=s.aktifUrl;b.classList.remove('hidden');$('folder').href=s.aktifUrl;$('folder').classList.remove('hidden')}
+ else{b.classList.add('hidden');$('folder').classList.add('hidden')}
+ if(s.ok===false){bukaView('set');stgMsg('err',s.pesan||'Folder penyimpanan bermasalah.')}
+}
+function stgSimpan(){
+ var b=$('stgSimpan');b.disabled=true;b.textContent='Menyimpan...';
+ var data={mode:$('m-tautan').checked?'tautan':'nama',folderName:$('stgNama').value,folderLink:$('stgLink').value,subfolder:$('stgSub').checked};
+ google.script.run
+  .withSuccessHandler(function(s){
+   b.disabled=false;b.textContent='Simpan pengaturan';stgRender(s);
+   stgMsg('ok','Tersimpan. Dokumen berikutnya disimpan di folder: '+(s.aktifNama||'-'));
+   google.script.run.withSuccessHandler(riwayat).getRiwayat();
+  })
+  .withFailureHandler(function(err){b.disabled=false;b.textContent='Simpan pengaturan';stgMsg('err',err&&err.message?err.message:String(err))})
+  .simpanPengaturan(data);
+}
+function stgReset(){
+ var b=$('stgReset');b.disabled=true;
+ google.script.run
+  .withSuccessHandler(function(s){
+   b.disabled=false;stgRender(s);
+   stgMsg('ok','Dikembalikan ke bawaan. Dokumen yang sudah dibuat tidak dipindahkan.');
+   google.script.run.withSuccessHandler(riwayat).getRiwayat();
+  })
+  .withFailureHandler(function(err){b.disabled=false;stgMsg('err',err&&err.message?err.message:String(err))})
+  .resetPengaturan();
+}
+
+/* aksi riwayat: Buka + Hapus (dua langkah) */
+function aksiNormal(w,f){
+ w.textContent='';
+ var l=document.createElement('a');l.className='open';l.href=f.url;l.target='_blank';l.rel='noopener';l.textContent='Buka';
+ var d=document.createElement('button');d.type='button';d.className='del';d.textContent='Hapus';d.setAttribute('aria-label','Hapus '+f.name);
+ d.onclick=function(){konfirmHapus(w,f)};
+ w.appendChild(l);w.appendChild(d);
+}
+function konfirmHapus(w,f){
+ w.textContent='';
+ var t=document.createElement('span');t.className='ask';t.textContent='Hapus dokumen ini?';
+ var y=document.createElement('button');y.type='button';y.className='del sure';y.textContent='Ya, hapus';
+ var n=document.createElement('button');n.type='button';n.className='no';n.textContent='Batal';
+ n.onclick=function(){aksiNormal(w,f)};
+ y.onclick=function(){hapusDok(w,f,y,n)};
+ w.appendChild(t);w.appendChild(y);w.appendChild(n);n.focus();
+}
+function hapusDok(w,f,y,n){
+ y.disabled=true;n.disabled=true;y.textContent='Menghapus...';
+ google.script.run
+  .withSuccessHandler(function(){
+   RIW=RIW.filter(function(x){return x.id!==f.id});
+   $('jml').textContent=RIW.length+' dokumen dibuat';
+   tampil();
+   rmsg('ok','Dipindahkan ke Sampah Google Drive: '+f.name+'. Masih bisa dipulihkan dari Sampah selama sekitar 30 hari.');
+  })
+  .withFailureHandler(function(err){
+   aksiNormal(w,f);
+   rmsg('err','Gagal menghapus: '+(err&&err.message?err.message:String(err)));
+  })
+  .hapusRiwayat(f.id);
+}
+
+/* berkas */
+function ukuran(b){return b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
+function berkasBerubah(S){
+ S=S||'';
+ var file=$('berkas'+S).files&&$('berkas'+S).files[0];
+ $('finfo'+S).classList.toggle('hidden',!file);
+ $('drop'+S).classList.toggle('hidden',!!file);
+ if(!file)return;
+ $('fname'+S).textContent=file.name;
+ var big=file.size>9*1024*1024;
+ $('fsize'+S).textContent=big?ukuran(file.size)+' (terlalu besar, maks. 9 MB)':ukuran(file.size);
+ $('fsize'+S).style.color=big?'#8a1c13':'';
+}
+function bacaBerkas(S,cb){
+ var file=$('berkas'+S).files&&$('berkas'+S).files[0];
+ if(!file){cb(null);return}
+ if(file.size>9*1024*1024){cb({error:'Ukuran file terlalu besar (maksimal sekitar 9 MB).'});return}
+ var reader=new FileReader();
+ reader.onload=function(){var s=String(reader.result||'');cb({name:file.name,type:file.type,data:s.slice(s.indexOf(',')+1)})};
+ reader.onerror=function(){cb({error:'File tidak dapat dibaca.'})};
+ reader.readAsDataURL(file);
+}
+
+/* status & tautan */
+function show(cls,nodes){var s=$('status');s.className=cls;s.textContent='';nodes.forEach(function(n){s.appendChild(typeof n==='string'?document.createTextNode(n):n)})}
+function salin(url,btn){
+ function ok(){var t=btn.textContent;btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent=t},1800)}
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');ok()}catch(e){window.prompt('Salin tautan ini:',url)}
+  document.body.removeChild(ta);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fallback)}else fallback();
+}
+function selesai(){BUSY=false;window.onbeforeunload=null;clearInterval(timer);$('btn').disabled=false;$('btn').textContent='Buat Dokumen'}
+
+/* peristiwa */
+['sekolah','guru','tahun'].forEach(function(k){$(k).addEventListener('input',ringkas)});
+$('cari').addEventListener('input',tampil);
+$('bantu').addEventListener('click',function(){var h=$('info').classList.toggle('hidden');$('bantu').setAttribute('aria-expanded',h?'false':'true')});
+$('baru').addEventListener('click',function(){setJenis('rpp');keBagian('sec-buat','n-buat')});
+function bukaView(v){
+ var set=(v==='set');
+ $('view-buat').classList.toggle('hidden',set);$('view-set').classList.toggle('hidden',!set);
+ $('n-set').classList.toggle('on',set);$('n-buat').classList.toggle('on',!set);$('n-riwayat').classList.remove('on');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(set)$('h-set').focus&&$('h-set').setAttribute('tabindex','-1'),$('h-set').focus();
+}
+function keBagian(sid,nid){
+ bukaView('buat');$('n-buat').classList.toggle('on',nid==='n-buat');$('n-riwayat').classList.toggle('on',nid==='n-riwayat');
+ setTimeout(function(){$(sid).scrollIntoView({behavior:'smooth'})},30);
+}
+$('n-buat').addEventListener('click',function(){keBagian('sec-buat','n-buat')});
+$('n-riwayat').addEventListener('click',function(){keBagian('sec-riwayat','n-riwayat')});
+$('n-set').addEventListener('click',function(){bukaView('set')});
+$('kembali').addEventListener('click',function(){bukaView('buat')});
+$('ubahFolder').addEventListener('click',function(e){e.preventDefault();bukaView('set')});
+$('m-nama').addEventListener('change',modeToggle);
+$('m-tautan').addEventListener('change',modeToggle);
+$('stgSimpan').addEventListener('click',stgSimpan);
+$('stgReset').addEventListener('click',stgReset);
+['','Materi'].forEach(function(S){
+ $('berkas'+S).addEventListener('change',function(){berkasBerubah(S)});
+ $('fhapus'+S).addEventListener('click',function(){$('berkas'+S).value='';berkasBerubah(S);$('berkas'+S).focus()});
+ var d=$('drop'+S);
+ ['dragenter','dragover'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('over')})});
+ ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('over')})});
+ d.addEventListener('drop',function(e){
+  var fl=e.dataTransfer&&e.dataTransfer.files;
+  if(fl&&fl.length){try{$('berkas'+S).files=fl}catch(x){}berkasBerubah(S)}
+ });
+});
+
+$('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ if(BUSY)return;
+ var form={};
+ ['jenis','sekolah','guru','kepala','kota','tahun','mapel','kelas','topik','pertemuan','durasi','alokasi','jumlahPG','jumlahKompleks','jumlahUraian','lokal','catatan','link','instruksi','linkMateri'].forEach(function(k){form[k]=$(k).value});
+ if(form.jenis==='konversi')form.linkMateri='';
+ if(form.jenis==='konversi'){
+  ['mapel','kelas','topik','pertemuan','durasi','alokasi','lokal'].forEach(function(k){form[k]=''});
+  form.pertemuan=$('pertemuanKonv').value;
+ }
+ if(form.jenis==='media'){
+  var pm2=[];Array.prototype.forEach.call(document.querySelectorAll('#pilihMedia input:checked'),function(x){pm2.push(x.value)});
+  if(!pm2.length){show('err',['Pilih minimal satu hasil media.']);return}
+  if(pm2.length>MAXM){show('err',['Pilih maksimal '+MAXM+' hasil sekali buat agar proses tidak kehabisan waktu.']);return}
+  form.media=pm2.join(',');form.jumlahKuis=$('jumlahKuis').value;
+ }
+ var btn=$('btn');
+ if(form.jenis==='konversi'&&!form.link.trim()&&!($('berkas').files&&$('berkas').files[0])){show('err',['Unggah file atau isi tautan Google Docs terlebih dahulu.']);return}
+ BUSY=true;btn.disabled=true;btn.textContent='Sedang menyusun...';
+ window.onbeforeunload=function(){return 'Dokumen sedang disusun.'};
+ show('proses',['Menyiapkan...']);
+ var SB=(form.jenis==='konversi')?'':'Materi';
+ bacaBerkas(SB,function(fileInfo){
+  if(fileInfo&&fileInfo.error){selesai();show('err',[fileInfo.error]);return}
+  var started=Date.now(),dt=document.createElement('span');dt.textContent='0';dt.setAttribute('aria-hidden','true');
+  show('proses',[(fileInfo||form.linkMateri.trim())&&form.jenis!=='konversi'?'AI mempelajari materi, lalu menyusun dokumen... (':'AI sedang menyusun dokumen... (',dt,' detik). Biasanya 1–3 menit; jangan tutup halaman ini.']);
+  timer=setInterval(function(){dt.textContent=Math.round((Date.now()-started)/1000)},1000);
+  google.script.run
+   .withSuccessHandler(function(res){
+    selesai();
+    var ls=(res.links&&res.links.length)?res.links:[{label:'Buka Dokumen',url:res.url}];
+    var acts=document.createElement('div');acts.className='acts';
+    ls.forEach(function(x){
+     var a=document.createElement('a');a.className='btn';a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.label;acts.appendChild(a);
+     if(/siswa/i.test(x.label)){
+      var cb=document.createElement('button');cb.type='button';cb.className='btn sec2';cb.textContent='Salin tautan';
+      cb.onclick=function(){salin(x.url,cb)};acts.appendChild(cb);
+     }
+    });
+    var nodes=['Selesai: '+res.name,acts];
+    if(res.catatan){var cn=document.createElement('div');cn.style.marginTop='10px';cn.textContent=res.catatan;nodes.push(cn)}
+    show('ok',nodes);
+    google.script.run.withSuccessHandler(riwayat).getRiwayat();
+   })
+   .withFailureHandler(function(err){
+    selesai();
+    show('err',['Gagal: '+(err&&err.message?err.message:err)]);
+   })
+   .generateDocument(form,fileInfo);
+ });
+});
+muatAwal();
+</script>
+</body>
+</html>
